@@ -10,7 +10,7 @@ import { config } from './config/config.js';
 const app = express();
 
 // app.use(cors({
-//     origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
+//     origin: [config.FRONTEND_URL, 'http://127.0.0.1:5173'],
 //     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
 //     credentials: true,
 // }));
@@ -21,12 +21,16 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 app.use(passport.initialize());
+
+// DEBUG: log the actual callbackURL being registered
+console.log("✅ Google OAuth callbackURL:", config.GOOGLE_CALLBACK_URL);
+
 passport.use(new GoogleStrategy({
-    clientID:config.GOOGLE_CLIENT_ID,
-    clientSecret:config.GOOGLE_CLIENT_SECRET,
-    callbackURL:"/api/auth/google/callback"
-},(accessToken, refreshToken, profile, done) =>{
-    return done(null, profile)
+    clientID: config.GOOGLE_CLIENT_ID,
+    clientSecret: config.GOOGLE_CLIENT_SECRET,
+    callbackURL: config.GOOGLE_CALLBACK_URL,
+}, (accessToken, refreshToken, profile, done) => {
+    return done(null, profile);
 }))
 
 app.get("/", (req, res) => {

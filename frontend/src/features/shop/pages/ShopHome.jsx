@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router';
 
 const PRODUCTS = [
   {
@@ -64,6 +64,18 @@ const ShopHome = () => {
   const [activeCategory, setActiveCategory] = useState('All Drops');
   const [cartCount, setCartCount] = useState(2);
   const [addedItem, setAddedItem] = useState(null);
+  const navigate = useNavigate();
+
+  // Handle Google OAuth redirect — backend sends token as query param
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    if (token) {
+      localStorage.setItem('token', token);
+      // Clean up the URL so the token doesn't stay in the browser bar
+      navigate('/', { replace: true });
+    }
+  }, [navigate]);
 
   const filteredProducts =
     activeCategory === 'All Drops'

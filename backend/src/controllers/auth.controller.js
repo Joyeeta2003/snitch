@@ -100,8 +100,41 @@ export const login = async (req, res) => {
     }
 };
 
-export const googleCallback = async (req, res)=>{
-    
-    console.log(req.user);
-    res.redirect("http://localhost:5173/")
-}
+export const googleCallback = async (req, res) => {
+    try {
+        const { id: googleId, emails, displayName } = req.user;
+        const email = emails?.[0]?.value;
+
+        if (!email) {
+            return res.redirect(`${config.FRONTEND_URL}/login?error=no_email`);
+        }
+
+        // Find existing user or create new one
+        let user = await userModel.findOne({ email });
+
+        if (!user) {
+            user = await userModel.create({
+                email,
+                fullname: displayName || email.split('@')[0],
+                googleId,
+                role: 'buyer',
+            });
+        } else if (!user.googleId) {
+            // Link Google account to existing email user
+            user.googleId = googleId;
+            await user.save();
+        }
+
+        const token = jwt.sign({ id: user._id }, config.JWT_SECRET, { expiresIn: '7d' });
+
+        res.cookie('token', token, {
+            httpOnly: true,
+            sameSite: 'lax',
+        });
+
+        res.redirect(`${config.FRONTEND_URL}/?token=${token}`);
+    } catch (error) {
+        console.error('Google callback error:', error);
+        res.redirect(`${config.FRONTEND_URL}/login?error=google_failed`);
+    }
+};
