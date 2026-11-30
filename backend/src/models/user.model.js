@@ -3,8 +3,12 @@ import bcrypt from "bcryptjs";
 
 const userSchema = new mongoose.Schema({
     email: { type: String, required: true, unique: true, trim: true, lowercase: true },
-    contact: { type: String, default: null, trim: true },
-    password: { type: String, default: null },
+    contact: { type: String, required:false },
+    password: { 
+        type: String, 
+        required: function(){
+            return !this.googleId;
+        } },
     fullname: { type: String, required: true, trim: true },
     googleId: { type: String, sparse: true, default: null },
     role: {

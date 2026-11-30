@@ -102,8 +102,9 @@ export const login = async (req, res) => {
 
 export const googleCallback = async (req, res) => {
     try {
-        const { id: googleId, emails, displayName } = req.user;
-        const email = emails?.[0]?.value;
+        const { id: googleId, emails, displayName,photos } = req.user;
+        const email = emails[0].value;
+       const profilePic = photos[0].value;
 
         if (!email) {
             return res.redirect(`${config.FRONTEND_URL}/login?error=no_email`);
@@ -125,7 +126,11 @@ export const googleCallback = async (req, res) => {
             await user.save();
         }
 
-        const token = jwt.sign({ id: user._id }, config.JWT_SECRET, { expiresIn: '7d' });
+        const token = jwt.sign({
+             id: user._id
+             }, config.JWT_SECRET, { 
+                expiresIn: '7d'
+             });
 
         res.cookie('token', token, {
             httpOnly: true,
@@ -137,4 +142,5 @@ export const googleCallback = async (req, res) => {
         console.error('Google callback error:', error);
         res.redirect(`${config.FRONTEND_URL}/login?error=google_failed`);
     }
+
 };
