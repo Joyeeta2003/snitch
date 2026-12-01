@@ -3,6 +3,7 @@ import express from 'express';
 import cookieParser from "cookie-parser";
 import morgan from 'morgan';
 import authRouter from "./routers/auth.routes.js";
+import productRouter from "./routers/product.routes.js"
 import passport from "passport";
 import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import { config } from './config/config.js';
@@ -40,5 +41,6 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/products", productRouter);
 
 export default app;
