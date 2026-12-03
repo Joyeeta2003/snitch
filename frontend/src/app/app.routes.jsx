@@ -3,6 +3,7 @@ import Register from "../features/auth/pages/Register";
 import Login from "../features/auth/pages/Login";
 import ShopHome from "../features/shop/pages/ShopHome";
 import CreateProduct from "../features/products/pages/CreateProduct";
+import Dashboard from "../features/products/pages/Dashboard";
 
 export const routes = createBrowserRouter([
   {
@@ -26,11 +27,16 @@ export const routes = createBrowserRouter([
     element: <Login />,
   },
   {
-    path: "/create-product",
-    element: <CreateProduct />,
-  },
-  {
-    path: "/seller/create-product",
-    element: <CreateProduct />,
+    path: "/seller",
+    children:[
+      {
+        path: "/seller/create-product",
+        element: <CreateProduct/>
+      },
+      {
+        path:"/seller/dashboard",
+        element: <Dashboard/>
+      }
+    ]
   },
 ]);

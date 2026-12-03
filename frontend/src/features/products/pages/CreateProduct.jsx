@@ -229,6 +229,13 @@ const CreateProduct = () => {
 
           <div className="flex items-center gap-5">
             <Link
+              to="/seller/dashboard"
+              className="text-xs sm:text-sm font-medium text-zinc-400 hover:text-[#facc15] transition-colors"
+            >
+              Seller Dashboard
+            </Link>
+
+            <Link
               to="/"
               className="text-xs sm:text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors flex items-center gap-1.5"
             >
