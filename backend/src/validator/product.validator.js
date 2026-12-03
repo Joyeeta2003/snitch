@@ -1,20 +1,36 @@
-import {body, validationResult} from "express-validator";
+import { body, validationResult } from "express-validator";
 
-function validateRequest (req,res, next) {
+function validateRequest(req, res, next) {
     const errors = validationResult(req);
 
-    if(!errors.isEmpty()){
-        return res.status(400).json({ message: "validation error", errors:errors.array()})
+    if (!errors.isEmpty()) {
+        return res.status(400).json({
+            message: "validation error",
+            errors: errors.array()
+        });
     }
 
     next();
 }
 
 export const createProductValidator = [
-    body("title").notEmpty().withMessage("Title is required"),
-    body("description").notEmpty().withMessage("Description is required"),
-    body("priceAmount").isNumeric().withMessage("Price amount is required"),
-    body("priceCurrency").notEmpty().withMessage("Price currency is required"),
+    body("title")
+        .notEmpty()
+        .withMessage("Title is required"),
+
+    body("description")
+        .notEmpty()
+        .withMessage("Description is required"),
+
+    body("priceAmount")
+        .notEmpty()
+        .withMessage("Price amount is required")
+        .isNumeric()
+        .withMessage("Price amount must be numeric"),
+
+    body("priceCurrency")
+        .notEmpty()
+        .withMessage("Price currency is required"),
 
     validateRequest
-]
+];
